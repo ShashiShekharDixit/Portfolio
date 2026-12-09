@@ -32,7 +32,7 @@ export default function Hero() {
 
         <h1 className="hero-main">
           <span className="glitch" data-text="SHASHI">SHASHI</span><br />
-          <span className="lime">SHEKHAR ??</span><br />
+          <span className="lime">SHEKHAR</span><br />
           <span className="stroke">DIXIT</span>
         </h1>
 
