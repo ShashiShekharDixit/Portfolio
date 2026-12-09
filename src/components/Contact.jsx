@@ -1,9 +1,11 @@
+import { SITE } from "../data/index.js";
+
 export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="reveal" style={{ textAlign: "center" }}>
         <div className="section-label" style={{ justifyContent: "center" }}>
-          10 — contact
+          09 — contact
         </div>
         <h2 className="section-title">
           LET'S<br />
@@ -14,15 +16,16 @@ export default function Contact() {
 
       <div className="contact-block reveal">
         <p style={{ fontSize: "0.72rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--muted)" }}>
-          Open to full-time roles, internships &amp; freelance projects.
+          Open to full-time roles and freelance projects, based in Lucknow, happy to work remotely.
           If you're building something ambitious, let's talk.
         </p>
 
-        <div className="contact-big-email">shashiswadh20@gmail.com</div>
+        <div className="contact-big-email">Shashishekhard085@gmail.com</div>
 
         <div className="contact-links-row">
+          <a href={SITE.cv} download className="contact-link-btn v3-cv">↓ Download CV</a>
           {/* Email */}
-          <a href="mailto:shashiswadh20@gmail.com" className="contact-link-btn">
+          <a href="mailto:Shashishekhard085@gmail.com" className="contact-link-btn">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22,6 12,13 2,6" />
@@ -32,7 +35,7 @@ export default function Contact() {
 
           {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/in/shashi-shekhar-dixit-266aa825a/"
+            href={SITE.links.linkedin}
             target="_blank"
             rel="noreferrer"
             className="contact-link-btn"
@@ -46,7 +49,7 @@ export default function Contact() {
 
           {/* GitHub */}
           <a
-            href="https://github.com/ShashiShekharDixit"
+            href={SITE.links.github}
             target="_blank"
             rel="noreferrer"
             className="contact-link-btn"

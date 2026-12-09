@@ -1,4 +1,5 @@
 import TerminalBlock from "./TerminalBlock.jsx";
+import { HIGHLIGHTS } from "../data/index.js";
 
 export default function About() {
   return (
@@ -6,88 +7,39 @@ export default function About() {
       <div className="reveal">
         <div className="section-label">01 — about</div>
         <h2 className="section-title">
-          NOT JUST<br />
-          <span className="accent">ANOTHER</span><br />
-          <span className="serif">Developer.</span>
+          NOT JUST<br /><span className="accent">ANOTHER</span><br /><span className="serif">Developer.</span>
         </h2>
       </div>
 
-      <div
-        className="reveal"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "4rem",
-          alignItems: "start",
-          marginTop: "4rem",
-        }}
-      >
-        {/* Left: text */}
+      <div className="v3-two reveal">
         <div>
-          <p style={{ fontSize: "0.85rem", color: "var(--bone2)", lineHeight: "2", marginBottom: "1.25rem" }}>
-            I'm <span style={{ color: "var(--lime)", fontWeight: 700 }}>Shashi Shekhar Dixit</span> — a final-year
-            B.Tech student in Information Technology at SRMCEM, Lucknow, who
-            doesn't choose between building and analysing. I do both.
+          <p className="v3-p v3-p-lead">
+            I'm <b>Shashi Shekhar Dixit</b>, a full-stack developer from Lucknow with a
+            B.Tech in Information Technology. I build whole products: the interface, the API,
+            the database and the deployment.
           </p>
-          <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: "2", marginBottom: "1.25rem" }}>
-            From building production-grade React apps at{" "}
-            <span style={{ color: "var(--bone)" }}>My CTO Innovations</span> to surfacing real-world
-            insights from data at <span style={{ color: "var(--bone)" }}>IBM Lucknow</span>, I've spent the
-            last two years at the intersection of frontend craft and data science.
+          <p className="v3-p">
+            Recent work: <b>Forge</b>, a multi-user AI agent platform with streaming, RAG and
+            row-level security, and a <b>Cold Storage ERP</b> for Indian potato cold stores.
+            Earlier: a GST finance platform and a construction marketplace.
           </p>
-          <p style={{ fontSize: "0.85rem", color: "var(--muted)", lineHeight: "2", marginBottom: "2.5rem" }}>
-            I believe great software isn't just functional — it should feel
-            inevitable. Clean code, thoughtful UX, and evidence-backed decisions
-            are non-negotiable for me.
+          <p className="v3-p">
+            I care about the unglamorous parts: tests, security, health checks, and code
+            someone else can run. I started in web development at My CTO Innovations,
+            went freelance in 2025, and kept widening the stack from there.
           </p>
 
-          {/* Highlight grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1px", background: "var(--border2)" }}>
-            {[
-              ["🎓", "Degree", "B.Tech IT"],
-              ["📍", "Location", "Lucknow, UP"],
-              ["🏢", "Last Intern", "IBM"],
-              ["⚡", "Focus", "Web + Data"],
-            ].map(([ic, lb, val]) => (
-              <div
-                key={lb}
-                style={{
-                  background: "var(--char2)",
-                  padding: "1.25rem",
-                  transition: "background 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = "var(--char3)")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "var(--char2)")}
-              >
-                <div style={{ fontSize: "1.25rem", marginBottom: "0.4rem" }}>{ic}</div>
-                <div style={{ fontSize: "0.6rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: "0.15rem" }}>{lb}</div>
-                <div style={{ fontFamily: "var(--ff-display)", fontSize: "1.1rem", letterSpacing: "0.06em", color: "var(--bone)" }}>{val}</div>
+          <div className="v3-facts">
+            {HIGHLIGHTS.map(({ icon, label, val }) => (
+              <div className="v3-fact" key={label}>
+                <div className="v3-fact-ic">{icon}</div>
+                <div className="v3-fact-lb">{label}</div>
+                <div className="v3-fact-val">{val}</div>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Right: terminal */}
-        <div>
-          <TerminalBlock />
-          {/* ASCII art badge */}
-          <pre
-            style={{
-              marginTop: "1.5rem",
-              fontFamily: "var(--ff-mono)",
-              fontSize: "0.6rem",
-              lineHeight: "1.5",
-              color: "var(--char3)",
-              userSelect: "none",
-            }}
-          >
-{`┌─────────────────────────────────┐
-│  role    : full-stack + data    │
-│  status  : open to work         │
-│  vibe    : always shipping      │
-└─────────────────────────────────┘`}
-          </pre>
-        </div>
+        <div><TerminalBlock /></div>
       </div>
     </section>
   );

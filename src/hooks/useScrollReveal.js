@@ -16,7 +16,7 @@ export default function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" }
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();

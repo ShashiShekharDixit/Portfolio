@@ -4,24 +4,20 @@ export default function CodingProfiles() {
   return (
     <section id="coding" className="section">
       <div className="reveal">
-        <div className="section-label">05 — competitive edge</div>
+        <div className="section-label">06 — find me online</div>
         <h2 className="section-title">
-          PLATFORM<br />
-          <span className="accent">STATS &</span><br />
-          <span className="serif">Rankings.</span>
+          PROFILES &<br /><span className="accent">PRACTICE</span><br /><span className="serif">Grounds.</span>
         </h2>
       </div>
-
       <div className="reveal" style={{ marginTop: "4rem" }}>
         <div className="profile-grid">
-          {PROFILES.map(({ emoji, platform, stat, sub, badge }) => (
-            <div className="profile-item" key={platform}>
+          {PROFILES.map(({ emoji, platform, sub, href }) => (
+            <a className="profile-item v3-profile" key={platform} href={href} target="_blank" rel="noreferrer">
               <span className="profile-emoji">{emoji}</span>
               <div className="profile-platform">{platform}</div>
-              <div className="profile-stat">{stat}</div>
               <div className="profile-sub">{sub}</div>
-              <div className="profile-badge-pill">{badge}</div>
-            </div>
+              <div className="profile-badge-pill">Open ↗</div>
+            </a>
           ))}
         </div>
       </div>

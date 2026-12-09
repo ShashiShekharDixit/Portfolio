@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
+import ThemeSwitcher from "./ThemeSwitcher.jsx";
 import { NAV_LINKS } from "../data/index.js";
 
 const scrollTo = (id) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
-export default function Navbar() {
+export default function Navbar({ onPalette }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -35,6 +36,8 @@ export default function Navbar() {
         ))}
       </ul>
 
+      <ThemeSwitcher />
+      <button className="v3-cmdk" onClick={onPalette} aria-label="Open command palette">⌘K</button>
       <button className="nav-hire" onClick={() => scrollTo("contact")}>
         Hire_Me
       </button>

@@ -1,116 +1,54 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { CHATBOT_SYSTEM, CHAT_SUGGESTIONS } from "../data/index.js";
+import { KB, CHAT_SUGGESTIONS } from "../data/index.js";
 
-const FALLBACK =
-  "> Shashi has worked on exciting projects: a 3D Portfolio with Three.js and a Sorting Visualizer in Next.js. Ask me about either.";
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9.+\s]/g, " ");
+
+function answer(q) {
+  const t = " " + norm(q) + " ";
+  let best = null, score = 0;
+  for (const e of KB) {
+    const s = e.keys.reduce((n, k) => n + (t.includes(" " + k + " ") || t.includes(k) && k.length > 3 ? 1 : 0), 0);
+    if (s > score) { best = e; score = s; }
+  }
+  return best ? best.a : "I only know what's on this site. Try: Forge, Cold Storage ERP, tech stack, experience, education, or how to contact Shashi.";
+}
 
 export default function Chatbot() {
-  const [open, setOpen]       = useState(false);
-  const [input, setInput]     = useState("");
-  const [typing, setTyping]   = useState(false);
-  const [messages, setMessages] = useState([
-    { type: "bot", text: "> Hi! I'm Shashi's terminal assistant. Ask me anything about his projects, skills, or experience." },
-  ]);
-  const msgsRef = useRef(null);
-
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [msgs, setMsgs] = useState([{ type: "bot", text: "> Hi! I answer questions about Shashi's projects, skills and experience. (Local keyword assistant: no AI service, nothing leaves your browser.)" }]);
+  const ref = useRef(null);
+  useEffect(() => { if (ref.current) ref.current.scrollTop = ref.current.scrollHeight; }, [msgs, open]);
   useEffect(() => {
-    if (msgsRef.current) {
-      msgsRef.current.scrollTop = msgsRef.current.scrollHeight;
-    }
-  }, [messages, typing]);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-  const sendChat = useCallback(
-    async (overrideMsg) => {
-      const text = (overrideMsg ?? input).trim();
-      if (!text) return;
-      setInput("");
-      setMessages((prev) => [...prev, { type: "user", text }]);
-      setTyping(true);
-
-      try {
-        const res = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model:      "claude-sonnet-4-20250514",
-            max_tokens: 300,
-            system:     CHATBOT_SYSTEM,
-            messages:   [{ role: "user", content: text }],
-          }),
-        });
-        const data = await res.json();
-        const reply = data.content?.[0]?.text || FALLBACK;
-        setTyping(false);
-        setMessages((prev) => [...prev, { type: "bot", text: `> ${reply}` }]);
-      } catch {
-        setTyping(false);
-        setMessages((prev) => [...prev, { type: "bot", text: FALLBACK }]);
-      }
-    },
-    [input]
-  );
+  const send = useCallback((override) => {
+    const text = (override ?? input).trim();
+    if (!text) return;
+    setInput("");
+    setMsgs((p) => [...p, { type: "user", text }, { type: "bot", text: "> " + answer(text) }]);
+  }, [input]);
 
   return (
     <>
-      <button
-        id="chat-btn-v2"
-        onClick={() => setOpen((o) => !o)}
-        title="Open AI assistant"
-      >
-        ⌘
-      </button>
-
-      <div id="chat-panel-v2" className={open ? "open" : ""}>
-        {/* Header */}
+      <button id="chat-btn-v2" onClick={() => setOpen((o) => !o)} aria-label="Open assistant" aria-expanded={open}>⌘</button>
+      <div id="chat-panel-v2" className={open ? "open" : ""} role="dialog" aria-label="Portfolio assistant">
         <div className="chat-head-v2">
-          <div>
-            <div className="chat-head-title">SSD_ASSISTANT</div>
-            <div className="chat-head-status">● online — ask me anything</div>
-          </div>
-          <button className="chat-head-close" onClick={() => setOpen(false)}>
-            ✕
-          </button>
+          <div><div className="chat-head-title">SSD_ASSISTANT</div><div className="chat-head-status">● local · ask about my work</div></div>
+          <button className="chat-head-close" onClick={() => setOpen(false)} aria-label="Close">✕</button>
         </div>
-
-        {/* Messages */}
-        <div className="chat-msgs-v2" ref={msgsRef}>
-          {messages.map((m, i) => (
-            <div key={i} className={`chat-msg-v2 ${m.type}`}>
-              {m.text}
-            </div>
-          ))}
-          {typing && (
-            <div className="chat-typing-v2">
-              <span /><span /><span />
-            </div>
-          )}
+        <div className="chat-msgs-v2" ref={ref}>
+          {msgs.map((m, i) => <div key={i} className={`chat-msg-v2 ${m.type}`}>{m.text}</div>)}
         </div>
-
-        {/* Quick suggestions */}
         <div className="chat-suggs-v2">
-          {CHAT_SUGGESTIONS.map((s) => (
-            <span
-              key={s}
-              className="chat-sugg-v2"
-              onClick={() => sendChat(s)}
-            >
-              {s}
-            </span>
-          ))}
+          {CHAT_SUGGESTIONS.map((s) => <button key={s} className="chat-sugg-v2" onClick={() => send(s)}>{s}</button>)}
         </div>
-
-        {/* Input row */}
         <div className="chat-input-row">
-          <input
-            className="chat-in-v2"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && sendChat()}
-            placeholder="> type your question..."
-          />
-          <button className="chat-send-v2" onClick={() => sendChat()}>
-            ↑
-          </button>
+          <input className="chat-in-v2" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="> type your question..." aria-label="Question" />
+          <button className="chat-send-v2" onClick={() => send()} aria-label="Send">↑</button>
         </div>
       </div>
     </>

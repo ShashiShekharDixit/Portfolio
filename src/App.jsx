@@ -9,29 +9,42 @@ import Experience     from "./components/Experience.jsx";
 import Projects       from "./components/Projects.jsx";
 import Skills         from "./components/Skills.jsx";
 import CodingProfiles from "./components/CodingProfiles.jsx";
-import Performance    from "./components/Performance.jsx";
 import WhyHireMe      from "./components/WhyHireMe.jsx";
-import Testimonials   from "./components/Testimonials.jsx";
-import ResumeGenerator from "./components/ResumeGenerator.jsx";
+import MessageDraft from "./components/MessageDraft.jsx";
+import Now from "./components/Now.jsx";
+import CommandPalette from "./components/CommandPalette.jsx";
 import Contact        from "./components/Contact.jsx";
 import Footer         from "./components/Footer.jsx";
 import Chatbot        from "./components/Chatbot.jsx";
+import { useEffect, useState } from "react";
 import useScrollReveal from "./hooks/useScrollReveal.js";
+import useFx from "./hooks/useFx.js";
 
 const Divider = () => <div className="divider" />;
 
 export default function App() {
   useScrollReveal();
+  useFx();
+  const [pal, setPal] = useState(false);
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPal((v) => !v); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <>
       {/* Fixed chrome */}
+      <div className="v4-aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="noise" />
       <Cursor />
       <ScrollProgress />
-      <Navbar />
+      <Navbar onPalette={() => setPal(true)} />
       <LiveClock />
       <Chatbot />
+      <CommandPalette open={pal} onClose={() => setPal(false)} />
 
       {/* Page */}
       <main>
@@ -40,21 +53,19 @@ export default function App() {
         <Divider />
         <About />
         <Divider />
-        <Experience />
-        <Divider />
         <Projects />
+        <Divider />
+        <Now />
         <Divider />
         <Skills />
         <Divider />
-        <CodingProfiles />
+        <Experience />
         <Divider />
-        <Performance />
+        <CodingProfiles />
         <Divider />
         <WhyHireMe />
         <Divider />
-        <Testimonials />
-        <Divider />
-        <ResumeGenerator />
+        <MessageDraft />
         <Divider />
         <Contact />
       </main>

@@ -18,11 +18,11 @@ export default function LiveClock() {
 
   return (
     <div
+      className="v3-clock"
       style={{
         position: "fixed",
-        top: "1.2rem",
-        left: "50%",
-        transform: "translateX(-50%)",
+        bottom: "1.2rem",
+        left: "1.5rem",
         fontFamily: "var(--ff-mono)",
         fontSize: "0.65rem",
         letterSpacing: "0.2em",

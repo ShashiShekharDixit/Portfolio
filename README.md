@@ -1,155 +1,41 @@
-# Shashi Shekhar Dixit — Portfolio V2
-### Brutalist Terminal Design
+# Shashi Shekhar Dixit — Portfolio v4
 
-A completely redesigned portfolio with a Brutalist Neomorphic Terminal aesthetic.
-
----
-
-## Design Language
-
-| Element | Choice |
-|---------|--------|
-| Palette | Charcoal `#0a0a08` + Electric Lime `#c8f135` + Blood Orange `#ff5722` + Bone `#f0ede4` |
-| Display font | Bebas Neue (impact headers) |
-| Accent font | DM Serif Display (italic contrast) |
-| Body/Code font | Space Mono (terminal feel) |
-| Cursor | Custom square magnetic cursor with ring |
-| Texture | Scanline overlay + SVG noise grain |
-| Cards | Clip-path parallelogram buttons, square corners, 1px borders |
-
----
-
-## New & Advanced Features (vs V1)
-
-| Feature | Description |
-|---------|-------------|
-| Glitch text | CSS keyframe glitch effect on hero name |
-| Scanline overlay | CRT-style repeating gradient on body |
-| Noise grain | SVG turbulence noise layer at 3% opacity |
-| Magnetic cursor | Square dot + ring cursor, circular on hover |
-| Scroll progress bar | 2px lime line at top tracking scroll % |
-| Live clock | Real-time HH:MM:SS ticking in the navbar center |
-| Marquee ticker | Infinite scrolling tech stack marquee band |
-| Typewriter terminal | Animated bash terminal in About section |
-| 3D tilt cards | `perspective + rotateX/Y` on project cards |
-| Skill radar chart | SVG hexagonal spider chart with animation |
-| Dashed timeline | Diamond dots + dashed vertical line for Experience |
-| Clip-path buttons | Parallelogram-shaped CTA buttons |
-| Intersection reveals | Fade-up scroll reveal on every section |
-| AI Chatbot | Terminal-styled Claude-powered chat widget |
-| AI Message Generator | Personalized recruiter outreach generator |
-| Section counter labels | 01–10 numbered section labels |
-
----
-
-## 🗂 Project Structure
-
-```
-shashi-v2/
-├── public/
-│   └── favicon.svg               ← Lime diamond favicon
-├── src/
-│   ├── components/
-│   │   ├── About.jsx             ← About + ASCII art + terminal
-│   │   ├── Chatbot.jsx           ← Terminal-style AI chat widget
-│   │   ├── CodingProfiles.jsx    ← Platform stats grid
-│   │   ├── Contact.jsx           ← Contact section
-│   │   ├── Cursor.jsx            ← Magnetic square cursor + ring
-│   │   ├── Experience.jsx        ← Dashed timeline with diamonds
-│   │   ├── Footer.jsx
-│   │   ├── Hero.jsx              ← Glitch text + stats
-│   │   ├── LiveClock.jsx         ← Real-time HH:MM:SS clock
-│   │   ├── Marquee.jsx           ← Infinite tech-stack ticker
-│   │   ├── Navbar.jsx
-│   │   ├── Performance.jsx       ← SVG lighthouse rings
-│   │   ├── Projects.jsx          ← 3D tilt project cards
-│   │   ├── RadarChart.jsx        ← SVG skill spider/radar chart
-│   │   ├── ResumeGenerator.jsx   ← AI recruiter message generator
-│   │   ├── ScrollProgress.jsx    ← Lime progress bar at top
-│   │   ├── Skills.jsx            ← Tabbed bars + radar chart
-│   │   ├── TerminalBlock.jsx     ← Animated typewriter terminal
-│   │   ├── Testimonials.jsx
-│   │   └── WhyHireMe.jsx
-│   ├── data/
-│   │   └── index.js              ← All content data
-│   ├── hooks/
-│   │   ├── useScrollReveal.js    ← IntersectionObserver reveal hook
-│   │   └── useTilt.js            ← 3D perspective tilt hook
-│   ├── styles/
-│   │   └── global.css            ← Full design system + animations
-│   ├── App.jsx
-│   └── main.jsx
-├── index.html
-├── vite.config.js
-├── package.json
-└── .gitignore
-```
-
----
-
-## 🚀 Getting Started
+React 18 + Vite. Brutalist-terminal look (midnight / cobalt / rose), now with a lazy-loaded Three.js hero,
+bento project grid, "Now" section, Ctrl/⌘+K command palette and a local Q&A assistant.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start dev server (opens at localhost:3000)
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev        # http://localhost:5173
+npm run build      # outputs dist/
 ```
 
----
+## Edit your content
+Everything lives in `src/data/index.js` (projects, skills, experience, links, assistant answers, command list).
+- Add a live link or repo to any project with `demo: "https://…"` / `repo: "https://…"`; buttons only appear when set.
+- Replace `public/Shashi_Shekhar_Dixit_CV.pdf` when your CV changes (keep the file name).
+- Change the "Now" section in `NOW`.
 
-## ⚙️ Tech Stack
+## What changed from v2
+- New: 3D hero (lazy chunk, pauses off-screen, static for reduced-motion, no-WebGL safe), command palette, Now section, bento projects, skill filter, Download CV, SEO/OG/JSON-LD, keyboard + a11y focus states, mobile-safe layouts.
+- Projects updated: Forge, Cold Storage ERP (in development), FinanceFlow, BuildMart AI, this site.
+- Removed because they were not real or could not work: invented testimonials, Lighthouse score rings, platform stats (200+ problems, rating 1550+), skill percentage bars/radar, and the two browser-side Anthropic API calls (they had no API key and always fell back). The assistant and outreach drafter are now local and honest about it.
+- Dates corrected to match the CV (My CTO Innovations Dec 2023–Apr 2024; Freelancer Jun 2025–present).
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | React 18 + Vite 5 |
-| Styling | Pure CSS with custom variables |
-| Charts | Custom SVG (no library) |
-| AI Features | Anthropic Claude API |
-| Fonts | Bebas Neue · DM Serif Display · Space Mono |
+## v4: themes, fonts, motion
+- **5 themes** (navbar swatch button, or Ctrl+K → "Theme: …"): Terminal (default), Aurora, Sunset, Mint, Paper (light). Saved in localStorage. The switch uses a circular View-Transition reveal where the browser supports it. The 3D hero recolours with the theme.
+- Add or edit a theme: the variable blocks at the top of `src/styles/global.css` (RGB triplets + fonts) and the list in `src/theme.js`.
+- **Self-hosted fonts** via `@fontsource` (Bebas Neue, DM Serif Display, Space Mono, Syne, Instrument Serif, JetBrains Mono, Anton, Space Grotesk): no Google Fonts requests.
+- **Motion:** drifting aurora mesh, shimmering gradient headings, pointer-spotlight glass cards, rotating gradient border on the featured project, magnetic buttons, stat count-up, staggered grid reveals, scroll-driven hero parallax. All disabled for `prefers-reduced-motion`; pointer effects skipped on touch.
 
----
+## v5 changes
+- Experience section rebuilt: date column + glowing rail + card (no overlap; dates stack inside the card on mobile).
+- Custom cursor rewritten: transform-based, instant dot + eased ring, only active on mouse devices (touch/keyboard keep the normal cursor).
+- Default theme is now **Cobalt** (blue + rose) instead of lime; Sunset is now rose/orange (no yellow).
 
-## 🤖 AI Features Note
+## v7 changes
+- Project cards: screenshot gallery in a browser frame + fullscreen lightbox (arrows / Esc). Put images in `public/shots/` and list them in `shots` in `src/data/index.js`.
+- Expandable "30-second case study" per project (problem / built / hardest part / result), written only from facts about each build.
 
-Both AI features call the Anthropic API. When running outside the Claude.ai artifact environment, add your API key:
-
-```js
-headers: {
-  "Content-Type": "application/json",
-  "x-api-key": "API_KEY",
-  "anthropic-version": "2023-06-01",
-  "anthropic-dangerous-direct-browser-access": "true",
-}
-```
-
----
-
-## 🎨 Customising Content
-
-All text, numbers, and data live in:
-```
-src/data/index.js
-```
-
-Edit `PROJECTS`, `EXPERIENCES`, `SKILLS`, `TESTIMONIALS`, `RADAR_SKILLS`, `PROFILES` etc.
-
----
-
-## 🌐 Deploy
-
-```bash
-# Vercel
-npx vercel
-
-# Netlify — drag dist/ folder after:
-npm run build
-```
-"# Portfolio" 
+## v8: performance
+- Removed backdrop-filter blur on cards and the blurred animated aurora (now cheap radial gradients), stopped the always-on spinning conic border and shimmer text (hover only / static), tilt uses one rAF write per frame, off-screen sections use content-visibility, hero 3D pixel ratio capped at 1.5.
+- Measured in a software-rendered browser: idle frame time 117 ms → 16 ms, scroll average 129 ms → 20 ms.

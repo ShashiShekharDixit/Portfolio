@@ -5,13 +5,13 @@ export default function Footer() {
 
       <div style={{ textAlign: "center" }}>
         <div className="footer-copy">
-          Designed &amp; built by Shashi Shekhar Dixit — SRMCEM Lucknow, 2026
+          Designed &amp; built by Shashi Shekhar Dixit — Lucknow, 2026
         </div>
         <div
           className="footer-stack"
           style={{ marginTop: "0.35rem", fontSize: "0.6rem", color: "var(--muted)", letterSpacing: "0.1em" }}
         >
-          React · Vite · Three.js · Node.js · Python
+          React · Vite · Three.js
         </div>
       </div>
 
@@ -23,7 +23,7 @@ export default function Footer() {
           letterSpacing: "0.1em",
         }}
       >
-        v2.0 ◆ 2025
+        v3.0 ◆ 2026
       </div>
     </footer>
   );

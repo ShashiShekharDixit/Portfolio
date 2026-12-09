@@ -1,183 +1,229 @@
-export const NAV_LINKS = ["about", "experience", "projects", "skills", "contact"];
+// Single source of truth. Every claim here comes from Shashi's CV or from projects he has built.
+// Nothing is estimated: no invented scores, ratings, testimonials or follow-up numbers.
+
+export const SITE = {
+  name: "Shashi Shekhar Dixit",
+  email: "Shashishekhard085@gmail.com",
+  phone: "+91-6307475762",
+  location: "Lucknow, Uttar Pradesh, India",
+  cv: "/Shashi_Shekhar_Dixit_CV.pdf",
+  links: {
+    github: "https://github.com/ShashiShekharDixit",
+    linkedin: "https://www.linkedin.com/in/shashi-shekhar-dixit-266aa825a/",
+    leetcode: "https://leetcode.com/u/ShashiSDixit20/",
+    gfg: "https://www.geeksforgeeks.org/user/shashisdixit80/",
+  },
+};
+
+export const NAV_LINKS = ["about", "projects", "now", "skills", "experience", "contact"];
 
 export const HERO_STATS = [
-  { num: "2+", label: "Years Exp" },
-  { num: "10+", label: "Projects" },
-  { num: "2", label: "Internships" },
-  { num: "200+", label: "Problems" },
+  { num: "5", label: "Flagship Projects" },
+  { num: "2", label: "Work Roles" },
+  { num: "3", label: "Backend Stacks" },
+  { num: "2025", label: "B.Tech IT" },
 ];
 
 export const MARQUEE_ITEMS = [
-  "React.js", "Node.js", "Three.js", "TypeScript",
-  "Python", "Pandas", "Next.js", "Spring Boot",
-  "Tailwind CSS", "REST APIs", "NumPy", "SQL",
-  "Data Science", "Web Dev", "ML Pipelines", "C++",
+  "React", "TypeScript", "FastAPI", "Node.js", "Spring Boot", "Vue 3",
+  "PostgreSQL", "Docker", "Three.js", "Redis", "MongoDB", "Next.js",
+  "AI Agents", "RAG", "REST APIs", "Python",
 ];
 
 export const HIGHLIGHTS = [
-  { icon: "🎓", label: "Degree", val: "B.Tech IT" },
+  { icon: "🎓", label: "Degree", val: "B.Tech IT · 2025" },
   { icon: "📍", label: "Location", val: "Lucknow, UP" },
-  { icon: "🏢", label: "Last Intern", val: "IBM" },
-  { icon: "⚡", label: "Focus", val: "Web + Data" },
+  { icon: "🧱", label: "Builds", val: "Full-stack + AI agents" },
+  { icon: "🟢", label: "Status", val: "Open to roles" },
 ];
 
 export const TERMINAL_LINES = [
   { prompt: "~/ssd $", cmd: "whoami" },
-  { out: "Shashi Shekhar Dixit — Web Dev + Data Science Enthusiast" },
-  { prompt: "~/ssd $", cmd: "cat education.txt" },
-  { out: "B.Tech Information Technology · SRMCEM Lucknow · 2021–2025" },
-  { prompt: "~/ssd $", cmd: "ls internships/" },
-  { out: "ibm-data-science-2024/   my-cto-innovations-2023/" },
-  { prompt: "~/ssd $", cmd: "node --version && python3 --version" },
-  { out: "v20.11.0   Python 3.11.4" },
+  { out: "Shashi Shekhar Dixit — full-stack developer" },
+  { prompt: "~/ssd $", cmd: "ls projects/" },
+  { out: "forge/  cold-storage-erp/  financeflow/  buildmart-ai/  portfolio/" },
+  { prompt: "~/ssd $", cmd: "cat stack.txt" },
+  { out: "react · vue · typescript · fastapi · node · spring-boot · postgres · docker" },
+  { prompt: "~/ssd $", cmd: "cat now.txt" },
+  { out: "shipping a cold-storage ERP for Indian potato cold stores" },
   { prompt: "~/ssd $", cmd: "_", blink: true },
 ];
 
+export const NOW = {
+  updated: "Dec 2026",
+  building: [
+    { title: "Cold Storage ERP", text: "Operations software for potato cold stores: booking, tokens, bardana inventory, farmer loans, aamad, khata, nikasi and gate pass, daybook." },
+    { title: "Forge, hardening", text: "Resilience and deploy-readiness for the agent platform: streaming, concurrency limits, health checks, Docker + HTTPS." },
+  ],
+  exploring: ["Desktop apps with Tauri / Electron", "Job queues with BullMQ + Redis", "Thermal-printer (ESC/POS) and weighbridge integrations", "Observability: logs, metrics, request tracing"],
+};
+
 export const EXPERIENCES = [
   {
-    year: "2024",
-    role: "Data Science Intern",
-    company: "IBM — Lucknow",
-    desc: "Worked on real-world enterprise datasets to surface business insights through systematic analysis and visualization. Built dashboards facilitating team-level decision making, and developed end-to-end understanding of ML pipelines and statistical modelling in production context.",
-    tags: ["Python", "Pandas", "NumPy", "Visualization", "ML Pipelines", "Decision Insights"],
+    year: "Jun 2025 – Present",
+    role: "Freelancer",
+    company: "Self-employed — Lucknow, UP",
+    points: [
+      "Design and build full-stack web products end to end: React/Vue frontends, FastAPI, Node.js and Spring Boot backends, PostgreSQL and MongoDB.",
+      "Recent work includes Forge (AI agent platform) and a Cold Storage ERP for Indian potato cold stores.",
+      "Own the full lifecycle: authentication, databases, Docker deployment and documentation.",
+    ],
+    tags: ["React", "FastAPI", "Node.js", "PostgreSQL", "Docker"],
     color: "lime",
   },
   {
-    year: "2023",
+    year: "Dec 2023 – Apr 2024",
     role: "Web Developer",
-    company: "My CTO Innovations",
-    desc: "Designed and built responsive, pixel-perfect UIs for client-facing products. Integrated REST APIs with Node.js backends, managed React component architecture, and contributed to measurable improvements in page load time and user engagement metrics.",
-    tags: ["React.js", "Node.js", "Tailwind CSS", "Bootstrap", "REST APIs", "Blazor", "Maui"],
+    company: "My CTO Innovations — Ghaziabad, UP",
+    points: [
+      "Developed responsive web pages and interactive user interfaces using React.js and Node.js.",
+      "Applied Tailwind CSS and Bootstrap for consistent, mobile-first designs across projects.",
+      "Learned new frameworks to maintain and upgrade live production websites.",
+    ],
+    tags: ["React.js", "Node.js", "Tailwind CSS", "Bootstrap"],
     color: "orange",
   },
 ];
 
+// links: only rendered when a real URL exists. Add `demo` / `repo` per project when you publish them.
 export const PROJECTS = [
   {
+    id: "forge",
+    shots: [], // add images: { src: "/shots/forge-1.png", alt: "…", note: "optional caption" }
+    study: { problem: "Coding agents need more than a chat box: streaming, isolation and limits that hold under load.", built: "Streaming agent loop with a Stop button, Solo/Team modes, RAG over uploaded documents, a code sandbox, server-side sessions, MFA and Postgres row-level security.", hard: "A concurrent load test exposed database-pool exhaustion under parallel streaming chats. I fixed it and re-ran the test before shipping.", result: "38 automated tests, 8 agent tools, 25 concurrent chats load-tested, Docker + HTTPS deploy path." },
     num: "01",
-    title: "3D Portfolio",
-    desc: "Immersive portfolio experience powered by Three.js and React. Features interactive 3D scenes, custom GLSL shaders, and real-time WebGL rendering pushing browser graphics to their limits.",
-    tags: [
-      { label: "React", color: "" },
-      { label: "Three.js", color: "cyan" },
-      { label: "TypeScript", color: "" },
-      { label: "WebGL", color: "orange" },
-    ],
+    featured: true,
+    status: "Built · Dockerised",
+    title: "Forge — AI Agent Platform",
+    desc: "A multi-user coding-agent platform. Streams answers token by token with a Stop button, runs Solo or Team (multi-agent) modes, answers from your own documents with RAG, and executes code in a sandbox. Built security-first: server-side sessions, MFA, CSRF, Postgres row-level security, per-user isolation.",
+    tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "SSE", "RAG"],
     metrics: [
-      { val: "60fps", label: "Render" },
-      { val: "3", label: "3D Scenes" },
-      { val: "98", label: "Lighthouse" },
+      { val: "38", label: "Automated tests" },
+      { val: "8", label: "Agent tools" },
+      { val: "25", label: "Concurrent chats load-tested" },
     ],
-    demo: "#",
-    github: "#",
   },
   {
+    id: "erp",
+    shots: [], // add images: { src: "/shots/erp-1.png", alt: "…", note: "optional caption" }
+    study: { problem: "Cold stores in India still run on registers and Excel, with huge seasonal volume.", built: "Booking, tokens, bardana inventory, farmer loans, aamad, khata, nikasi with gate pass, daybook and reports as 8 modules, designed for desktop use and thermal printing.", hard: "Modelling the real workflow (lots, khata balances, gate passes) so the numbers reconcile at the daybook.", result: "In development; target is one crore bags and hundreds of farmers at once." },
     num: "02",
-    title: "Sorting Visualizer",
-    desc: "Real-time algorithm visualizer with step-by-step animation control, speed adjustment, and array size customization. Demonstrates both algorithmic depth and polished engineering in Next.js.",
-    tags: [
-      { label: "Next.js", color: "" },
-      { label: "TypeScript", color: "" },
-      { label: "Algorithms", color: "orange" },
-    ],
+    status: "In development",
+    title: "Cold Storage ERP",
+    desc: "Operations software for agricultural cold stores in India — pre-season booking, tokens and defaulters, bardana inventory, farmer loans, aamad (intake), kisan and vyapari khata, nikasi with gate pass, daybook and reports. Designed for lakhs of bags and hundreds of farmers at once.",
+    tags: ["React", "TypeScript", "PostgreSQL", "Desktop", "ESC/POS"],
     metrics: [
-      { val: "6+", label: "Algorithms" },
-      { val: "O(n)", label: "Best Case" },
-      { val: "100ms", label: "Step Control" },
-    ],
-    demo: "#",
-    github: "#",
-  },
-];
-
-export const SKILL_CATEGORIES = [
-  {
-    id: "frontend",
-    label: "Frontend",
-    skills: [
-      { name: "React.js", pct: 90, color: "" },
-      { name: "Next.js", pct: 82, color: "" },
-      { name: "TypeScript", pct: 78, color: "" },
-      { name: "Three.js", pct: 72, color: "cyan" },
-      { name: "Tailwind CSS", pct: 88, color: "" },
-      { name: "JavaScript", pct: 85, color: "" },
+      { val: "8", label: "Modules" },
+      { val: "1 cr", label: "Bag target" },
     ],
   },
   {
-    id: "backend",
-    label: "Backend",
-    skills: [
-      { name: "Node.js", pct: 80, color: "" },
-      { name: "Spring Boot", pct: 68, color: "orange" },
-      { name: "SQL", pct: 75, color: "" },
-      { name: "REST APIs", pct: 82, color: "" },
-      { name: "Java", pct: 74, color: "orange" },
+    id: "financeflow",
+    shots: [], // add images: { src: "/shots/financeflow-1.png", alt: "…", note: "optional caption" }
+    study: { problem: "Small Indian businesses need correct GST invoices without a heavyweight accounting suite.", built: "A hand-written GST engine (CGST+SGST and IGST, all four slabs), printable invoices, a GSTR-1 style register and a BOQ estimator that becomes an invoice in one click.", hard: "Getting intra-state vs inter-state tax splits and rounding right without a library.", result: "12 full-stack views and 8 API route groups on Vue 3, Express and MongoDB." },
+    num: "03",
+    status: "Built",
+    title: "FinanceFlow",
+    desc: "Multi-user finance platform with a hand-written Indian GST engine (CGST+SGST and IGST, all four slabs), printable GST invoices, a GSTR-1 style register, and a Construction BOQ estimator that converts to an invoice in one click.",
+    tags: ["Vue 3", "TypeScript", "Pinia", "Node.js", "Express", "MongoDB", "JWT"],
+    metrics: [
+      { val: "4", label: "GST slabs" },
+      { val: "12", label: "Full-stack views" },
+      { val: "8", label: "API route groups" },
     ],
   },
   {
-    id: "data",
-    label: "Data Science",
-    skills: [
-      { name: "Python", pct: 82, color: "" },
-      { name: "Pandas", pct: 78, color: "" },
-      { name: "NumPy", pct: 75, color: "" },
-      { name: "Data Viz", pct: 80, color: "cyan" },
-      { name: "ML Fundamentals", pct: 65, color: "orange" },
+    id: "buildmart",
+    shots: [], // add images: { src: "/shots/buildmart-1.png", alt: "…", note: "optional caption" }
+    study: { problem: "Construction-materials buying is fragmented and price-opaque.", built: "Spring Boot API with Redis-cached catalogue, GPT-4 powered search, recommendations and price estimates, and a React + MUI frontend.", hard: "Refactoring a large Java codebase: 56 files cleaned up and 81+ compile errors resolved.", result: "A working B2B marketplace stack, Dockerised." },
+    num: "04",
+    status: "Built",
+    title: "BuildMart AI",
+    desc: "B2B construction-materials marketplace for the Indian market with a Spring Boot backend, GPT-4 powered search, recommendations and price estimates, Redis-cached catalogue, and a dark glassmorphism React frontend.",
+    tags: ["Spring Boot", "React", "Redux Toolkit", "MUI", "MySQL", "Redis", "Docker"],
+    metrics: [
+      { val: "56", label: "Java files refactored" },
+      { val: "81+", label: "Compile errors resolved" },
     ],
   },
   {
-    id: "tools",
-    label: "Tools",
-    skills: [
-      { name: "Git / GitHub", pct: 88, color: "" },
-      { name: "VS Code", pct: 95, color: "" },
-      { name: "Postman", pct: 80, color: "" },
-      { name: "C++", pct: 72, color: "orange" },
+    id: "portfolio3d",
+    shots: [], // add images: { src: "/shots/portfolio3d-1.png", alt: "…", note: "optional caption" }
+    study: { problem: "A portfolio should load fast and still feel alive.", built: "Lazy-loaded Three.js hero, five themes with a circular reveal, command palette, local Q&A assistant, self-hosted fonts.", hard: "Keeping 3D and motion polished while honouring reduced-motion and working without WebGL.", result: "Zero third-party UI libraries; no layout overflow from 390px to 1440px." },
+    num: "05",
+    status: "Live",
+    title: "3D Portfolio (this site)",
+    desc: "Brutalist-terminal portfolio with a lazy-loaded Three.js hero, command palette, keyboard navigation and a local Q&A assistant. Respects reduced-motion and works without WebGL.",
+    tags: ["React", "Vite", "Three.js", "WebGL"],
+    metrics: [
+      { val: "0", label: "Third-party UI libs" },
+      { val: "Ctrl+K", label: "Command palette" },
     ],
   },
 ];
 
-// Radar chart data (polygonal skill spider)
-export const RADAR_SKILLS = [
-  { label: "Frontend", value: 88 },
-  { label: "Backend", value: 76 },
-  { label: "Data Science", value: 76 },
-  { label: "Problem Solving", value: 82 },
-  { label: "System Design", value: 70 },
-  { label: "DevOps", value: 62 },
+export const EARLIER = [
+  { title: "Sorting Visualizer", text: "Step-by-step algorithm animation with speed and array-size controls.", tags: ["Next.js", "TypeScript", "Algorithms"] },
+  { title: "Vue 3 Cinematic Portfolio", text: "Raw-WebGL GLSL fluid-shader hero, custom cursor trail, scroll reveals and text-scramble, with no animation library.", tags: ["Vue 3", "TypeScript", "GLSL"] },
+];
+
+export const SKILL_GROUPS = [
+  { id: "lang", label: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "C / C++", "SQL", "HTML / CSS"] },
+  { id: "front", label: "Frontend", items: ["React", "Next.js", "Vue 3", "Pinia", "Redux Toolkit", "Tailwind CSS", "Three.js / WebGL", "Framer Motion", "MUI"] },
+  { id: "back", label: "Backend", items: ["FastAPI", "Node.js / Express", "Spring Boot", "REST design", "JWT & sessions", "SSE streaming", "SQLAlchemy / Alembic"] },
+  { id: "data", label: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Pandas", "NumPy", "Data visualization"] },
+  { id: "ops", label: "DevOps & Security", items: ["Docker / Compose", "nginx · Caddy", "GitHub Actions", "pytest", "Argon2 · MFA · CSRF", "Row-level security", "Git / GitHub"] },
+  { id: "ai", label: "AI Systems", items: ["Agent loops & tool use", "RAG", "Multi-agent orchestration", "Prompt engineering", "LLM API integration"] },
 ];
 
 export const PROFILES = [
-  { emoji: "⚡", platform: "LeetCode", stat: "200+", sub: "Problems Solved", badge: "Rating 1550+" },
-  { emoji: "🏆", platform: "GeeksforGeeks", stat: "150+", sub: "Problems Solved", badge: "Top 5% Institute" },
-  { emoji: "⭐", platform: "GitHub", stat: "20+", sub: "Repositories", badge: "Active Contributor" },
-  { emoji: "📊", platform: "Kaggle", stat: "5+", sub: "Notebooks", badge: "Contributor" },
+  { emoji: "⚡", platform: "LeetCode", sub: "Problem solving", href: SITE.links.leetcode },
+  { emoji: "🏆", platform: "GeeksforGeeks", sub: "Practice & articles", href: SITE.links.gfg },
+  { emoji: "⌥", platform: "GitHub", sub: "Source & projects", href: SITE.links.github },
+  { emoji: "in", platform: "LinkedIn", sub: "Professional profile", href: SITE.links.linkedin },
 ];
 
-export const PERF_SCORES = [
-  { score: 98, label: "Performance", color: "#c8f135" },
-  { score: 95, label: "Accessibility", color: "#00e5ff" },
-  { score: 100, label: "Best Practices", color: "#ff5722" },
-  { score: 97, label: "SEO", color: "#c8f135" },
+export const PRACTICES = [
+  { index: "01", icon: "🛡️", title: "Security is a feature", desc: "Server-side sessions, CSRF, MFA, rate limits and row-level security were designed into Forge from the start, not bolted on." },
+  { index: "02", icon: "🧪", title: "Tested, then trusted", desc: "Automated tests and a concurrent load test sit behind the agent platform. A bug found by the load test was fixed before shipping." },
+  { index: "03", icon: "📦", title: "Ships like a product", desc: "Dockerised, health-checked, with HTTPS and backups configured. The goal is software someone else can run." },
+  { index: "04", icon: "🇮🇳", title: "Built for Indian workflows", desc: "GST invoicing, construction BOQ, cold-storage khata and gate passes: tools shaped by how Indian businesses actually work." },
 ];
 
-export const WHY_CARDS = [
-  { index: "01", icon: "🔗", title: "Full-Stack + Data — Rare Combo", desc: "Most developers pick a lane. I bridge the gap — building polished UIs and understanding the data behind them. Fewer handoffs, better decisions, products that actually perform." },
-  { index: "02", icon: "🏭", title: "Real Industry Exposure", desc: "Not just coursework. Two internships — IBM (data) and My CTO Innovations (web) — mean I've shipped real code, worked with real constraints, and met real deadlines." },
-  { index: "03", icon: "⚡", title: "I Learn Faster Than Most", desc: "TypeScript, Three.js, Spring Boot — I pick up new technologies fast and go deep. What I don't know today, I'll have production-ready within days, not weeks." },
-  { index: "04", icon: "🎯", title: "Outcome-Focused, Not Task-Focused", desc: "I care whether the product succeeds, not just whether the ticket closes. At every role I've asked \"what problem are we really solving?\" before writing a single line." },
+export const CHAT_SUGGESTIONS = ["What is Forge?", "Tech stack?", "Experience?", "How to contact?"];
+
+// Local knowledge base for the on-page assistant (no API, no key, nothing leaves the browser).
+export const KB = [
+  { keys: ["forge", "agent", "platform", "ai agent"], a: "Forge is Shashi's multi-user AI agent platform (FastAPI + React/TypeScript). It streams answers, has Solo and Team modes, RAG over your documents, a code sandbox, MFA and Postgres row-level security. It has 38 automated tests." },
+  { keys: ["cold", "erp", "potato", "storage", "bardana", "aamad"], a: "The Cold Storage ERP is in development: booking, tokens and defaulters, bardana inventory, farmer loans, aamad, khata, nikasi and gate pass, daybook and reports, for Indian potato cold stores." },
+  { keys: ["finance", "gst", "invoice", "boq"], a: "FinanceFlow is a Vue 3 + Node/Express/MongoDB finance app with a hand-written GST engine (CGST+SGST / IGST, all four slabs), printable invoices, a GSTR-1 style register and a construction BOQ estimator." },
+  { keys: ["buildmart", "marketplace", "spring", "gpt", "construction"], a: "BuildMart AI is a construction-materials marketplace: Spring Boot backend, React + MUI frontend, GPT-4 for search and recommendations, Redis caching and Docker." },
+  { keys: ["stack", "skill", "tech", "technology", "language", "tools"], a: "Frontend: React, Next.js, Vue 3, TypeScript, Three.js. Backend: FastAPI, Node/Express, Spring Boot. Data: PostgreSQL, MySQL, MongoDB, Redis. DevOps: Docker, nginx/Caddy, GitHub Actions, pytest." },
+  { keys: ["experience", "freelance", "cto", "work", "job"], a: "Freelance full-stack developer since June 2025, and earlier Web Developer at My CTO Innovations, Ghaziabad (Dec 2023 – Apr 2024)." },
+  { keys: ["education", "degree", "college", "btech", "b.tech", "study"], a: "B.Tech in Information Technology, SRMCEM Lucknow, Dec 2021 – June 2025." },
+  { keys: ["contact", "email", "hire", "reach", "phone", "linkedin"], a: `Email ${SITE.email} · ${SITE.phone}. LinkedIn and GitHub links are in the Contact section.` },
+  { keys: ["cv", "resume", "download"], a: "Use the Download CV button in the Contact section, or press Ctrl+K and choose Download CV." },
+  { keys: ["location", "where", "based", "lucknow"], a: "Based in Lucknow, Uttar Pradesh, India." },
+  { keys: ["now", "currently", "building", "learning"], a: "Right now: building the Cold Storage ERP and hardening Forge. Exploring Tauri/Electron, BullMQ, ESC/POS printing and observability." },
+  { keys: ["hello", "hi", "hey"], a: "Hi! Ask about a project, the tech stack, experience or how to get in touch." },
 ];
 
-export const TESTIMONIALS = [
-  { initials: "RK", name: "Rajesh Kumar", role: "Senior Data Analyst, IBM Lucknow", text: "Shashi has an exceptional ability to turn complex data into clear, actionable insights. His work on our internal dashboards helped the team make faster, better-informed decisions. A rare talent equally comfortable with code and analysis." },
-  { initials: "AM", name: "Ankit Mishra", role: "Tech Lead, My CTO Innovations", text: "One of the most self-driven interns we've had. Shashi took ownership of the UI component library from day one and delivered a polished, accessible design system ahead of schedule. His React skills are production-grade." },
-  { initials: "PS", name: "Prof. P. Srivastava", role: "Faculty, SRMCEM Lucknow", text: "Shashi's 3D portfolio project genuinely impressed our entire cohort. Seeing Three.js used that elegantly is uncommon — it reflects not just skill, but a real passion for the craft of frontend engineering." },
+export const COMMANDS = [
+  { id: "go-about", label: "Go to About", hint: "navigate", target: "about" },
+  { id: "go-projects", label: "Go to Projects", hint: "navigate", target: "projects" },
+  { id: "go-now", label: "Go to Now", hint: "navigate", target: "now" },
+  { id: "go-skills", label: "Go to Skills", hint: "navigate", target: "skills" },
+  { id: "go-exp", label: "Go to Experience", hint: "navigate", target: "experience" },
+  { id: "go-contact", label: "Go to Contact", hint: "navigate", target: "contact" },
+  { id: "cv", label: "Download CV", hint: "PDF", href: SITE.cv, download: true },
+  { id: "mail", label: "Send an email", hint: SITE.email, href: `mailto:${SITE.email}` },
+  { id: "copy", label: "Copy email address", hint: "clipboard", copy: SITE.email },
+  { id: "th-terminal", label: "Theme: Cobalt", hint: "cobalt + rose", theme: "terminal" },
+  { id: "th-aurora", label: "Theme: Aurora", hint: "violet + pink", theme: "aurora" },
+  { id: "th-sunset", label: "Theme: Sunset", hint: "rose + orange", theme: "sunset" },
+  { id: "th-mint", label: "Theme: Mint", hint: "teal glow", theme: "mint" },
+  { id: "th-paper", label: "Theme: Paper", hint: "light mode", theme: "paper" },
+  { id: "gh", label: "Open GitHub", hint: "external", href: SITE.links.github },
+  { id: "li", label: "Open LinkedIn", hint: "external", href: SITE.links.linkedin },
+  { id: "lc", label: "Open LeetCode", hint: "external", href: SITE.links.leetcode },
 ];
-
-export const CHAT_SUGGESTIONS = [
-  "Tell me about IBM internship",
-  "What's your tech stack?",
-  "Best project?",
-];
-
-export const CHATBOT_SYSTEM = `You are an AI assistant for Shashi Shekhar Dixit's portfolio. Shashi is a B.Tech IT student at SRMCEM Lucknow (2021–2025). He interned as Data Science Intern at IBM Lucknow and Web Developer at My CTO Innovations. Projects: 3D Portfolio (React, Three.js, TypeScript) and Sorting Visualizer (Next.js, TypeScript). Skills: React, Next.js, Node.js, Spring Boot, TypeScript, Three.js, Python, Pandas, NumPy, Java, C++, SQL. Answer concisely in 2-3 sentences, professionally and enthusiastically. Never say you are Claude or any AI model — you are "Shashi's terminal assistant".`;
